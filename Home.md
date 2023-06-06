@@ -53,6 +53,43 @@ Raspberry Picoyu Cihaz olarak tercih ettikten sonra Aşağı kısımda port seç
 Port tercihini de yukarıda gibi tercih ettikten sonra tamam demeniz ile birlikte Raspberry Pico kodlama aşamasına geçebilirsiniz. Port kısmında bulunan COM4 ibaresi bilgisayarınızın hangi USB kısmına takarsınız farklı ibare gösterir. Bunun nedeni ise her USB kendi isminin olmasıdır.
 # [IFTTT](https://ifttt.com/explore)
 FTTT “If This, Then That” anlamına gelir. IFTTT hem bir web sitesi hem de bir mobil uygulamadır. IFTTT, Twitter, Dropbox, Evernote, Nest, Fitbit, Amazon Alexa ve Google Assistant gibi sevdiğiniz yüzlerce uygulama ve cihazla daha fazla şeyler yapmanın ücretsiz bir yoludur. Bu projede hem mail hemde telefona indirilen IFTTT uygulaması üzerinden bildirim gönderme hizmetlerinden yararlandım.
+
 ![Ekran Görüntüsü (30)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/b69f5835-093a-447b-a35b-ee2350775430)
+
+# Başlarken
+Kendi uygulamanızı oluşturabilir veya mevcut kitaplıktan seçim yapabilirsiniz. Başkaları apletler oluşturmuş ve bunları toplulukla paylaşmış olabilir, bu yüzden ne yapacağınızdan emin değilseniz veya fikir arıyorsanız bir göz atın. IFTTT hesabınızı oluşturarak başlayın ve ilk IFTTT uygulamalarınızı kullanmak için aşağıdaki adımları izleyin.
+
+Mevcut kitaplığa göz atmak için:
+
+1. IFTTT.com’da oturum açın veya telefonunuzda IFTTT uygulamasını açın.
+2. Sağ üst köşedeki Keşfet‘e tıklayın.
+
+![Ekran Görüntüsü (33)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/45a50ca4-67ef-4324-a800-95e238e37bcb)
+
+3.İlgilendiğiniz uygulamayı seçin.
+4.Bağlan‘a tıklayın.
+Kendi uygulamanızı oluşturmak ve onu biraz daha özelleştirmek istiyorsanız, bu mümkündür ve yalnızca birkaç tıklama alır:
+
+1.IFTTT.com‘da oturum açın.
+2.Sağ üst köşedeki Oluştur‘a tıklayın.
+3.Tetikleyicinizi tanımlamak için If This’in yanındaki Ekle‘ye tıklayın.
+
+![Ekran Görüntüsü (34)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/2cfb5c10-ac66-45ea-a330-38a45b5164ab)
+4.Ardından, bundan sonra ne olacağını yapılandırmak için Sonra O (Than That) ile aynısını yapın.
+5.Eylemi çalıştırmadan önce belirli bir bekleme süresi eklemek için Eğer ve Sonra arasındaki + simgesine tıklayın. Bu, güvenlik sisteminizi ekstra bir gecikme ile otomatik olarak kurmak istiyorsanız yararlı olabilir.
+6.Ücretsiz üyelikle bu kadar ileri gidebilirsiniz. Bir Pro aboneliği, Tek bir tetikleyici ile birkaç eylemi çalıştırabilmeniz için Sonra altına daha fazla eylem eklemenizi sağlar.
+7.İşiniz bittiğinde Devam‘ı tıklayın.
+
+![Ekran Görüntüsü (35)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/e8e149da-966e-4493-ae34-764f3d3a44d7)
+
+8.Uygulamanıza bir ad verin ve Bitir‘e tıklayın.
+
+![Ekran Görüntüsü (36)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/c3589d81-34cd-44d8-8da1-48f712a1bcf6)
+
+Yazacağınız kod üzerinden Webhooks kullandıysanız tetikleme için API Key e ihtiyacınız olacak
+![Ekran Görüntüsü (37)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/88d68329-7e60-42a1-96c7-f0f3fd93a92f)
+Sağ profil bölümünden Servislerim e girip ordan Webhooks  servisi tıklayıp Documentation a tıklayıp api keyinizi görebilirsiniz.
+
+![Ekran Görüntüsü (38)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/c565fdce-4b83-4ec9-8ea9-501bf5dc4d9f)
 
 
