@@ -92,4 +92,99 @@ Sağ profil bölümünden Servislerim e girip ordan Webhooks  servisi tıklayıp
 
 ![Ekran Görüntüsü (38)](https://github.com/AbdulkadirCELEBI/Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert-/assets/45809955/c565fdce-4b83-4ec9-8ea9-501bf5dc4d9f)
 
+Proje için gerekli uygulamarın kurulumu ve nasıl kullanılacağı anlatıldı şimdi de kod açıklamasına geçebiliriz.
+
+# KULLANILAN KÜTÜPHANELER VE YAZILAN KODUN AÇIKLANMASI
+
+# KÜTÜPHANE VE MODÜLLER
+'#rom imu import MPU6050: MPU6050 isimli IMU **(İnertial Measurement Unit) sensörünün kütüphanesini içe aktarıyoruz.**
+
+'import time: **time modülünü içe aktarıyoruz. Zamanla ilgili işlemler için kullanılır.**
+
+'from machine import Pin, I2C: **machine modülünden Pin ve I2C sınıflarını içe aktarıyoruz. Bu sınıflar, mikrodenetleyici ile GPIO pinleri ve I2C haberleşmesi için kullanılır.**
+
+'import network: **network modülünü içe aktarıyoruz. Kablosuz ağ bağlantılarıyla ilgili işlemler için kullanılır.**
+
+'import urequests: **urequests modülünü içe aktarıyoruz. HTTP istekleri yapmak için kullanılır.**
+
+# Sensörlerin Pin Atamaları
+i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400000): **I2C nesnesi oluşturuyoruz. 0 I2C hattını temsil eder ve sda ve scl parametreleri, I2C hattının hangi pinlere bağlı olduğunu belirtir. freq parametresi ise I2C haberleşme frekansını ayarlar.**
+
+imu = PiicoDev_MPU6050():** PiicoDev_MPU6050 sınıfından bir nesne oluşturuyoruz. Bu, MPU6050 IMU sensörünü kullanmak için gerekli işlevleri sağlar.**
+
+led = Pin(16, Pin.OUT): **led adında bir GPIO pin nesnesi oluşturuyoruz. Pin numarası 16 ve pin modu çıkış olarak ayarlanmış.**
+
+buzzer = Pin(2, Pin.OUT):** buzzer adında bir GPIO pin nesnesi oluşturuyoruz. Pin numarası 2 ve pin modu çıkış olarak ayarlanmış.**
+
+# İnternet Bağlantısı
+wlan = network.WLAN(network.STA_IF): **wlan adında bir WLAN (kablosuz ağ) nesnesi oluşturuyoruz.**
+
+wlan.active(True): **Kablosuz ağı aktif hale getiriyoruz.**
+
+wlan.connect("Wifi Kullanıcı adı","Wifi şifresi"):** Belirtilen SSID ve parola ile kablosuz ağa bağlanıyoruz.**
+
+time.sleep(5): **5 saniye bekleme yapılıyor. Kablosuz ağa bağlantı kurması için bir süre beklenir.**
+
+print(wlan.isconnected()): **Kablosuz ağa başarılı bir şekilde bağlanılıp bağlanılmadığını kontrol etmek için bağlantı durumunu yazdırıyoruz.**
+
+# Sensörden Verileri Okuma
+gyro = imu.read_gyro_data(): **IMU sensöründen jiroskop verilerini okuyoruz.**
+
+# IFTTT Üzerinden Mesaj Gönderme İşlemleri
+def mesaj_gonder():**: mesaj_gonder() adında bir fonksiyon tanımlanıyor. Bu fonksiyon, mesaj gönderme işlemini gerçekleştirir.**
+
+led.value(1): **LED'i yanık duruma getirir.**
+
+buzzer.value(1): Buzzer'ı tetikler sesli uyarı vermek için.
+
+print("deprem oldu"): **"deprem oldu" mesajını ekrana yazdırır.**
+
+temp_readings = {'value1': gyro}: **temp_readings adında bir sözlük oluşturulur ve jiroskop verisini 'value1' anahtarına atar.**
+
+request_headers = {'Content-Type': 'application/json'}: **İstek başlıklarını belirten bir sözlük oluşturulur. Bu durumda içerik türünü JSON olarak belirtiyoruz.**
+
+request = urequests.post('https://maker.ifttt.com/trigger/deprem_olcer/with/key/Yukarıda bahsettiğim API keyiniz yazıyoruz', json=temp_readings, headers=request_headers): **Belirtilen URL'ye POST isteği yapar ve JSON formatında verileri gönderir. Bu istek, 'deprem_olcer' adlı bir IFTTT olayını tetikler.**
+
+time.sleep(3): **3 saniye bekleme yapılır.**
+
+led.value(0): **LED'i söndürür**.
+
+buzzer.value(0): **Buzzer'ı kapatır.**
+
+print("mesaj gönderildi"): **"mesaj gönderildi" mesajını ekrana yazdırır.**
+
+# İvme ve Gyro verilerini Alma ve Tam Sayıya Yuvarlama 
+while True:**: Sonsuz bir döngü başlatılır.**
+
+accel = imu.read_accel_data():** IMU sensöründen ivmeölçer verilerini okur.**
+
+aX = round(accel["x"]):** İvmeölçer verilerinin x bileşenini yuvarlar ve aX değişkenine atar.**
+
+aY = round(accel["y"]): **İvmeölçer verilerinin y bileşenini yuvarlar ve aY değişkenine atar.**
+
+aZ = round(accel["z"]): **İvmeölçer verilerinin z bileşenini yuvarlar ve aZ değişkenine atar.**
+
+print("x:" + str(aX) + " y:" + str(aY) + " z:" + str(aZ)): **İvmeölçer verilerini ekrana yazdırır.**
+
+gyro = imu.read_gyro_data(): **Jiroskop verilerini okur.**
+
+gX = round(gyro["x"]): **Jiroskop verilerinin x bileşenini yuvarlar ve gX değişkenine atar.**
+
+gY = round(gyro["y"]): **Jiroskop verilerinin y bileşenini yuvarlar ve gY değişkenine atar.**
+
+gZ = round(gyro["z"]): **Jiroskop verilerinin z bileşenini yuvarlar ve gZ değişkenine atar.**
+
+print("x:" + str(gX) + " y:" + str(gY) + " z:" + str(gZ)):** Jiroskop verilerini ekrana yazdırır.**
+
+temp = imu.read_temperature(): **IMU sensöründen sıcaklık verisini okur ve temp değişkenine atar.**
+
+print(aX, "\t", aY, "\t", aZ, "\t", gX, "\t", gY, "\t", gZ, "\t", temp, " ", end="\r"): **İvmeölçer ve jiroskop verilerini yan yana ekrana yazdırır. \t sekme karakteri ile veriler arasında boşluk bırakır. end="\r" ile yazdırma imleci satır başına getirir ve aynı satırda tekrar yazdırma yapar, böylece veriler sürekli olarak güncellenmiş gibi görünür.**
+
+if gX >= 2.00 or gY >= 2.00 or gZ >= 2.00:: **Jiroskop verilerinin herhangi biri 2.00'dan büyük veya eşitse:**
+
+time.sleep(3):** 3 saniye bekleme yapılır.**
+
+mesaj_gonder(): **eğer şart sağlanırsa mesaj_gonder() fonksiyonunu çağırarak mesaj gönderme işlemini gerçekleştirir.**
+
+
 
