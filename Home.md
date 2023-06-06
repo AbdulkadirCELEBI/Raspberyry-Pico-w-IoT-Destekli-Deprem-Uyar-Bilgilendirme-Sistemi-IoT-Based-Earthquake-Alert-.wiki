@@ -1,4 +1,4 @@
-````# Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert
+# Raspberyry-Pico-w-IoT-Destekli-Deprem-Uyar-Bilgilendirme-Sistemi-IoT-Based-Earthquake-Alert
 # INTRODUCTION
 Deprem uyarı bilgilendirme sistemi projesi, deprem anında insanları uyararak can güvenliklerini ve maddi varlıklarını korumalarına yardımcı olmayı hedefleyen bir projedir. Bu proje genellikle deprem bölgelerinde yaşayan insanların deprem anında erken uyarı alabilmelerini sağlamak için tasarlanmıştır. 
 Bu proje, genellikle bir dizi sensör ve veri işleme teknolojisi kullanır. Sensörler, deprem hareketlerini algılamak ve ölçmek için kullanılır. Bu sensörler, deprem sırasında meydana gelen titreşimleri algılar ve bu verileri işleme birimine ileterek deprem hareketlerinin şiddetini ve süresini belirleyebilmekte.
